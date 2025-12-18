@@ -2,10 +2,6 @@ import { useState, useEffect } from 'react'
 import { useQueryStates, parseAsString } from 'nuqs'
 import {
   TextField,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
   Box,
   Button,
   Stack,
@@ -13,6 +9,8 @@ import {
 } from '@mui/material'
 import { FilterList, Clear } from '@mui/icons-material'
 import type { AchievementCategory } from '../../types/achievement'
+import { useDebouncedCallback } from '../../hooks/useDebounce'
+import CategorySelect from './CategorySelect'
 
 export default function AchievementFilters() {
   const theme = useTheme()
@@ -25,13 +23,13 @@ export default function AchievementFilters() {
   const [searchValue, setSearchValue] = useState(filters.search || '')
 
   // Debounce search input
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setFilters({ search: searchValue || null })
-    }, 500) // 500ms debounce delay
-
-    return () => clearTimeout(timer)
-  }, [searchValue, setFilters])
+  useDebouncedCallback(
+    searchValue,
+    (debouncedValue) => {
+      setFilters({ search: debouncedValue || null })
+    },
+    500
+  )
 
   // Sync searchValue with URL when filters change externally
   useEffect(() => {
@@ -66,23 +64,15 @@ export default function AchievementFilters() {
           }}
         />
 
-        <FormControl size="small" sx={{ minWidth: 150 }}>
-          <InputLabel>Category</InputLabel>
-          <Select
-            value={filters.category || ''}
-            label="Category"
-            onChange={(e) =>
-              setFilters({ category: (e.target.value || null) as AchievementCategory | null })
-            }
-          >
-            <MenuItem value="">All</MenuItem>
-            <MenuItem value="work">Work</MenuItem>
-            <MenuItem value="personal">Personal</MenuItem>
-            <MenuItem value="education">Education</MenuItem>
-            <MenuItem value="award">Award</MenuItem>
-            <MenuItem value="other">Other</MenuItem>
-          </Select>
-        </FormControl>
+        <CategorySelect
+          value={(filters.category as AchievementCategory) || ''}
+          onChange={(value) =>
+            setFilters({ category: (value || null) as AchievementCategory | null })
+          }
+          label="Category"
+          size="small"
+          sx={{ minWidth: 150 }}
+        />
 
         <TextField
           label="From Date"

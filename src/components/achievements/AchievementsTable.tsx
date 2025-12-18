@@ -9,12 +9,11 @@ import {
   Paper,
   IconButton,
   TextField,
-  Select,
-  MenuItem,
   Box,
   Tooltip,
   useTheme,
 } from '@mui/material'
+import CategorySelect from './CategorySelect'
 import { Delete, Save, Cancel } from '@mui/icons-material'
 import { useAppDispatch } from '../../store/hooks'
 import { updateAchievement, deleteAchievement } from '../../store/slices/achievementsSlice'
@@ -79,20 +78,14 @@ export default function AchievementsTable({
     if (isRowEditing) {
       if (field === 'category') {
         return (
-          <Select
-            value={fieldValue as string}
-            onChange={(e) =>
-              setEditValues({ ...editValues, category: e.target.value as Achievement['category'] })
+          <CategorySelect
+            value={fieldValue as Achievement['category']}
+            onChange={(value) =>
+              setEditValues({ ...editValues, category: value as Achievement['category'] })
             }
             size="small"
             fullWidth
-          >
-            <MenuItem value="work">Work</MenuItem>
-            <MenuItem value="personal">Personal</MenuItem>
-            <MenuItem value="education">Education</MenuItem>
-            <MenuItem value="award">Award</MenuItem>
-            <MenuItem value="other">Other</MenuItem>
-          </Select>
+          />
         )
       } else if (field === 'date') {
         return (

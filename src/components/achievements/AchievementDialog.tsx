@@ -7,12 +7,9 @@ import {
   DialogActions,
   Button,
   TextField,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
   Box,
 } from '@mui/material'
+import CategorySelect from './CategorySelect'
 import { useAppDispatch } from '../../store/hooks'
 import { addAchievement } from '../../store/slices/achievementsSlice'
 import { achievementSchema, type AchievementFormData } from '../../schemas/achievementSchema'
@@ -34,6 +31,8 @@ export default function AchievementDialog({
     handleSubmit,
     formState: { errors },
     reset,
+    watch,
+    setValue,
   } = useForm<AchievementFormData>({
     resolver: zodResolver(achievementSchema),
     defaultValues: {
@@ -90,25 +89,22 @@ export default function AchievementDialog({
               helperText={errors.date?.message}
             />
 
-            <FormControl fullWidth error={!!errors.category}>
-              <InputLabel>Category</InputLabel>
-              <Select
-                label="Category"
-                {...register('category')}
-                defaultValue="work"
-              >
-                <MenuItem value="work">Work</MenuItem>
-                <MenuItem value="personal">Personal</MenuItem>
-                <MenuItem value="education">Education</MenuItem>
-                <MenuItem value="award">Award</MenuItem>
-                <MenuItem value="other">Other</MenuItem>
-              </Select>
-              {errors.category && (
-                <Box sx={{ color: 'error.main', fontSize: '0.75rem', mt: 0.5, ml: 1.75 }}>
-                  {errors.category.message}
-                </Box>
-              )}
-            </FormControl>
+            <CategorySelect
+              value={watch('category') || 'work'}
+              onChange={(value) => {
+                if (value) {
+                  setValue('category', value as AchievementFormData['category'], { shouldValidate: true })
+                }
+              }}
+              label="Category"
+              fullWidth
+              error={!!errors.category}
+            />
+            {errors.category && (
+              <Box sx={{ color: 'error.main', fontSize: '0.75rem', mt: 0.5, ml: 1.75 }}>
+                {errors.category.message}
+              </Box>
+            )}
           </Box>
         </DialogContent>
         <DialogActions>
