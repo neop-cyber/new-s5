@@ -15,6 +15,7 @@ export default function Layout({ children }: LayoutProps) {
   // Navigation items - easy to add new pages here
   const navItems = [
     { path: '/', label: 'Home' },
+    { path: '/achievements', label: 'Achievements' },
     // Add new pages here:
     // { path: '/blog', label: 'Blog' },
     // { path: '/resume', label: 'Resume' },
