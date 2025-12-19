@@ -116,28 +116,28 @@ export default function Home() {
 
   const colorClasses = {
     blue: {
-      border: 'border-blue-300',
-      bg: 'bg-gradient-to-br from-blue-50 to-blue-100',
-      hover: 'hover:border-blue-500',
-      title: 'text-blue-900',
-      text: 'text-blue-700',
-      tag: 'from-blue-100 to-blue-200 text-blue-700 border-blue-200',
+      border: 'border-blue-300 dark:border-blue-700',
+      bg: 'bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/50 dark:to-blue-800/50',
+      hover: 'hover:border-blue-500 dark:hover:border-blue-500',
+      title: 'text-blue-900 dark:text-blue-100',
+      text: 'text-blue-700 dark:text-blue-300',
+      tag: 'from-blue-100 to-blue-200 dark:from-blue-800/50 dark:to-blue-700/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700',
     },
     purple: {
-      border: 'border-purple-300',
-      bg: 'bg-gradient-to-br from-purple-50 to-purple-100',
-      hover: 'hover:border-purple-500',
-      title: 'text-purple-900',
-      text: 'text-purple-700',
-      tag: 'from-purple-100 to-pink-100 text-purple-700 border-purple-200',
+      border: 'border-purple-300 dark:border-purple-700',
+      bg: 'bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/50 dark:to-purple-800/50',
+      hover: 'hover:border-purple-500 dark:hover:border-purple-500',
+      title: 'text-purple-900 dark:text-purple-100',
+      text: 'text-purple-700 dark:text-purple-300',
+      tag: 'from-purple-100 to-pink-100 dark:from-purple-800/50 dark:to-pink-800/50 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-700',
     },
     pink: {
-      border: 'border-pink-300',
-      bg: 'bg-gradient-to-br from-pink-50 to-pink-100',
-      hover: 'hover:border-pink-500',
-      title: 'text-pink-900',
-      text: 'text-pink-700',
-      tag: 'from-pink-100 to-pink-200 text-pink-700 border-pink-200',
+      border: 'border-pink-300 dark:border-pink-700',
+      bg: 'bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/50 dark:to-pink-800/50',
+      hover: 'hover:border-pink-500 dark:hover:border-pink-500',
+      title: 'text-pink-900 dark:text-pink-100',
+      text: 'text-pink-700 dark:text-pink-300',
+      tag: 'from-pink-100 to-pink-200 dark:from-pink-800/50 dark:to-pink-700/50 text-pink-700 dark:text-pink-300 border-pink-200 dark:border-pink-700',
     },
   }
 
@@ -151,12 +151,12 @@ export default function Home() {
           </h1>
         </div>
         <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-          <p className="mx-auto max-w-2xl text-lg sm:text-xl text-blue-700 font-medium px-4">
+          <p className="mx-auto max-w-2xl text-lg sm:text-xl text-blue-700 dark:text-blue-300 font-medium px-4">
             Building exceptional user experiences with modern web technologies
           </p>
         </div>
         <div className="animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-          <p className="mx-auto max-w-3xl text-base sm:text-lg text-blue-600 px-4">
+          <p className="mx-auto max-w-3xl text-base sm:text-lg text-blue-600 dark:text-blue-400 px-4">
             8+ years of experience architecting scalable frontend solutions,
             leading engineering teams, and delivering products used by millions
             of users.
@@ -167,42 +167,42 @@ export default function Home() {
       {/* Highlights Section */}
       <section className="grid gap-6 sm:gap-8 md:grid-cols-3" id="highlights">
         <div
-          className="rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100 p-6 sm:p-8 shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-blue-400 animate-scale-in"
+          className="rounded-2xl border-2 border-blue-200 dark:border-blue-700 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/50 dark:to-blue-800/50 p-6 sm:p-8 shadow-lg dark:shadow-blue-900/20 transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-blue-400 dark:hover:border-blue-500 animate-scale-in"
           style={{ animationDelay: '0.2s' }}
         >
           <div className="mb-4 text-3xl sm:text-4xl">🚀</div>
-          <h2 className="mb-3 text-xl sm:text-2xl font-bold text-blue-900">
+          <h2 className="mb-3 text-xl sm:text-2xl font-bold text-blue-900 dark:text-blue-100">
             Performance First
           </h2>
-          <p className="text-sm sm:text-base text-blue-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-blue-700 dark:text-blue-300 leading-relaxed">
             Optimized applications with sub-100ms load times, achieving 95+
             Lighthouse scores. Expert in code splitting, lazy loading, and
             bundle optimization.
           </p>
         </div>
         <div
-          className="rounded-2xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100 p-6 sm:p-8 shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-purple-400 animate-scale-in"
+          className="rounded-2xl border-2 border-purple-200 dark:border-purple-700 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/50 dark:to-purple-800/50 p-6 sm:p-8 shadow-lg dark:shadow-purple-900/20 transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-purple-400 dark:hover:border-purple-500 animate-scale-in"
           style={{ animationDelay: '0.4s' }}
         >
           <div className="mb-4 text-3xl sm:text-4xl">✨</div>
-          <h2 className="mb-3 text-xl sm:text-2xl font-bold text-purple-900">
+          <h2 className="mb-3 text-xl sm:text-2xl font-bold text-purple-900 dark:text-purple-100">
             Design Systems
           </h2>
-          <p className="text-sm sm:text-base text-purple-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-purple-700 dark:text-purple-300 leading-relaxed">
             Built and maintained design systems serving 50+ developers. Created
             reusable component libraries with Storybook and comprehensive
             documentation.
           </p>
         </div>
         <div
-          className="rounded-2xl border-2 border-pink-200 bg-gradient-to-br from-pink-50 to-pink-100 p-6 sm:p-8 shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-pink-400 animate-scale-in"
+          className="rounded-2xl border-2 border-pink-200 dark:border-pink-700 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/50 dark:to-pink-800/50 p-6 sm:p-8 shadow-lg dark:shadow-pink-900/20 transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-pink-400 dark:hover:border-pink-500 animate-scale-in"
           style={{ animationDelay: '0.6s' }}
         >
           <div className="mb-4 text-3xl sm:text-4xl">🎯</div>
-          <h2 className="mb-3 text-xl sm:text-2xl font-bold text-pink-900">
+          <h2 className="mb-3 text-xl sm:text-2xl font-bold text-pink-900 dark:text-pink-100">
             Team Leadership
           </h2>
-          <p className="text-sm sm:text-base text-pink-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-pink-700 dark:text-pink-300 leading-relaxed">
             Led cross-functional teams of 8+ engineers. Established coding
             standards, mentored junior developers, and drove technical
             decision-making.
@@ -216,7 +216,7 @@ export default function Home() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4 px-4">
             About Me
           </h2>
-          <p className="text-base sm:text-lg leading-relaxed text-blue-700 px-4">
+          <p className="text-base sm:text-lg leading-relaxed text-blue-700 dark:text-blue-300 px-4">
             I'm a Senior Frontend Engineer with 8+ years of experience building
             scalable, performant web applications. I specialize in React
             ecosystems, design systems, and team leadership. Passionate about
@@ -229,33 +229,33 @@ export default function Home() {
           className="space-y-6 animate-fade-in-up"
           style={{ animationDelay: '0.2s' }}
         >
-          <h3 className="text-2xl sm:text-3xl font-bold text-blue-900 px-4">
+          <h3 className="text-2xl sm:text-3xl font-bold text-blue-900 dark:text-blue-100 px-4">
             Experience
           </h3>
           <div className="space-y-4 sm:space-y-6">
             {experience.map((exp, index) => (
               <div
                 key={index}
-                className="rounded-xl border-2 border-blue-200 bg-gradient-to-br from-white to-blue-50 p-4 sm:p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02] animate-scale-in"
+                className="rounded-xl border-2 border-blue-200 dark:border-blue-700 bg-gradient-to-br from-white to-blue-50 dark:from-gray-800 dark:to-blue-900/30 p-4 sm:p-6 shadow-lg dark:shadow-blue-900/20 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] animate-scale-in"
                 style={{ animationDelay: `${0.3 + index * 0.1}s` }}
               >
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-3 gap-2">
                   <div>
-                    <h4 className="text-lg sm:text-xl font-bold text-blue-900">
+                    <h4 className="text-lg sm:text-xl font-bold text-blue-900 dark:text-blue-100">
                       {exp.role}
                     </h4>
-                    <p className="text-blue-600 font-semibold text-sm sm:text-base">
+                    <p className="text-blue-600 dark:text-blue-300 font-semibold text-sm sm:text-base">
                       {exp.company}
                     </p>
                   </div>
-                  <span className="text-xs sm:text-sm text-blue-500 font-medium bg-blue-100 px-3 py-1 rounded-full self-start sm:self-auto">
+                  <span className="text-xs sm:text-sm text-blue-500 dark:text-blue-400 font-medium bg-blue-100 dark:bg-blue-800/50 px-3 py-1 rounded-full self-start sm:self-auto">
                     {exp.period}
                   </span>
                 </div>
                 <ul className="space-y-2 mt-4">
                   {exp.achievements.map((achievement, i) => (
-                    <li key={i} className="flex items-start text-blue-700">
-                      <span className="text-blue-500 mr-2">✓</span>
+                    <li key={i} className="flex items-start text-blue-700 dark:text-blue-300">
+                      <span className="text-blue-500 dark:text-blue-400 mr-2">✓</span>
                       <span>{achievement}</span>
                     </li>
                   ))}
@@ -269,24 +269,24 @@ export default function Home() {
           className="space-y-6 animate-fade-in-up"
           style={{ animationDelay: '0.6s' }}
         >
-          <h3 className="text-2xl sm:text-3xl font-bold text-blue-900 px-4">
+          <h3 className="text-2xl sm:text-3xl font-bold text-blue-900 dark:text-blue-100 px-4">
             Technical Skills
           </h3>
           <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
             {skills.map((skill, index) => (
               <div
                 key={index}
-                className="rounded-xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 p-6 shadow-md transition-all duration-300 hover:shadow-lg animate-scale-in"
+                className="rounded-xl border-2 border-purple-200 dark:border-purple-700 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 p-6 shadow-md dark:shadow-purple-900/20 transition-all duration-300 hover:shadow-lg animate-scale-in"
                 style={{ animationDelay: `${0.7 + index * 0.1}s` }}
               >
-                <h4 className="text-lg font-bold text-purple-900 mb-3">
+                <h4 className="text-lg font-bold text-purple-900 dark:text-purple-100 mb-3">
                   {skill.category}
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {skill.items.map(item => (
                     <span
                       key={item}
-                      className="px-3 py-1 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 rounded-full text-sm font-medium border border-purple-200"
+                      className="px-3 py-1 bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-800/50 dark:to-pink-800/50 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium border border-purple-200 dark:border-purple-700"
                     >
                       {item}
                     </span>
@@ -304,7 +304,7 @@ export default function Home() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
             Featured Projects
           </h2>
-          <p className="text-base sm:text-lg text-blue-700">
+          <p className="text-base sm:text-lg text-blue-700 dark:text-blue-300">
             A selection of projects showcasing expertise in modern frontend
             development, performance optimization, and scalable architecture.
           </p>
@@ -320,10 +320,10 @@ export default function Home() {
                 style={{ animationDelay: `${0.2 + index * 0.1}s` }}
               >
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-blue-600 bg-blue-100 px-2 sm:px-3 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-800/50 px-2 sm:px-3 py-1 rounded-full">
                     {project.type}
                   </span>
-                  <span className="text-xs text-blue-500 font-medium">
+                  <span className="text-xs text-blue-500 dark:text-blue-400 font-medium">
                     {project.year}
                   </span>
                 </div>
@@ -338,7 +338,7 @@ export default function Home() {
                   {project.description}
                 </p>
                 <div className="mb-4">
-                  <p className="text-sm font-semibold text-blue-600 mb-2">
+                  <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">
                     📊 {project.metrics}
                   </p>
                 </div>
@@ -367,7 +367,7 @@ export default function Home() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
             Get in Touch
           </h2>
-          <p className="text-base sm:text-lg text-blue-700">
+          <p className="text-base sm:text-lg text-blue-700 dark:text-blue-300">
             Let's discuss how we can work together to build something amazing.
           </p>
         </div>
@@ -377,15 +377,15 @@ export default function Home() {
             className="animate-fade-in-up"
             style={{ animationDelay: '0.2s' }}
           >
-            <div className="rounded-2xl border-2 border-purple-200 bg-gradient-to-br from-white to-purple-50 p-4 sm:p-6 md:p-8 shadow-lg">
-              <h3 className="text-xl sm:text-2xl font-bold text-purple-900 mb-4 sm:mb-6">
+            <div className="rounded-2xl border-2 border-purple-200 dark:border-purple-700 bg-gradient-to-br from-white to-purple-50 dark:from-gray-800 dark:to-purple-900/30 p-4 sm:p-6 md:p-8 shadow-lg dark:shadow-purple-900/20">
+              <h3 className="text-xl sm:text-2xl font-bold text-purple-900 dark:text-purple-100 mb-4 sm:mb-6">
                 Send a Message
               </h3>
               <form className="space-y-4 sm:space-y-6">
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-medium text-purple-900 mb-2"
+                    className="block text-sm font-medium text-purple-900 dark:text-purple-100 mb-2"
                   >
                     Name
                   </label>
@@ -393,14 +393,14 @@ export default function Home() {
                     type="text"
                     id="name"
                     name="name"
-                    className="w-full rounded-lg border-2 border-purple-200 bg-white px-4 py-3 shadow-sm transition-all focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-200 text-blue-900"
+                    className="w-full rounded-lg border-2 border-purple-200 dark:border-purple-700 bg-white dark:bg-gray-700 px-4 py-3 shadow-sm transition-all focus:border-purple-400 dark:focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-200 dark:focus:ring-purple-700 text-blue-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                     placeholder="Your name"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-purple-900 mb-2"
+                    className="block text-sm font-medium text-purple-900 dark:text-purple-100 mb-2"
                   >
                     Email
                   </label>
@@ -408,14 +408,14 @@ export default function Home() {
                     type="email"
                     id="email"
                     name="email"
-                    className="w-full rounded-lg border-2 border-purple-200 bg-white px-4 py-3 shadow-sm transition-all focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-200 text-blue-900"
+                    className="w-full rounded-lg border-2 border-purple-200 dark:border-purple-700 bg-white dark:bg-gray-700 px-4 py-3 shadow-sm transition-all focus:border-purple-400 dark:focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-200 dark:focus:ring-purple-700 text-blue-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                     placeholder="your.email@example.com"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-purple-900 mb-2"
+                    className="block text-sm font-medium text-purple-900 dark:text-purple-100 mb-2"
                   >
                     Message
                   </label>
@@ -423,13 +423,13 @@ export default function Home() {
                     id="message"
                     name="message"
                     rows={6}
-                    className="w-full rounded-lg border-2 border-purple-200 bg-white px-4 py-3 shadow-sm transition-all focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-200 text-blue-900 resize-none"
+                    className="w-full rounded-lg border-2 border-purple-200 dark:border-purple-700 bg-white dark:bg-gray-700 px-4 py-3 shadow-sm transition-all focus:border-purple-400 dark:focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-200 dark:focus:ring-purple-700 text-blue-900 dark:text-gray-100 resize-none placeholder-gray-400 dark:placeholder-gray-500"
                     placeholder="Tell me about your project..."
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2"
+                  className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-500 dark:to-purple-500 px-6 py-3 font-semibold text-white shadow-lg dark:shadow-blue-900/30 transition-all duration-300 hover:shadow-xl hover:scale-105 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
                 >
                   Send Message
                 </button>
