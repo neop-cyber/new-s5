@@ -50,73 +50,99 @@ export default function AchievementFilters() {
   }
 
   return (
-    <Box sx={{ mb: 3, p: 2, bgcolor: 'background.paper', borderRadius: 2 }}>
-      <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+    <Box
+      sx={{
+        mb: { xs: 2, md: 3 },
+        p: { xs: 1.5, sm: 2 },
+        bgcolor: 'background.paper',
+        borderRadius: 2,
+      }}
+    >
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
+        spacing={{ xs: 2, md: 2 }}
+        alignItems={{ xs: 'stretch', md: 'center' }}
+      >
         <TextField
           label="Search"
           placeholder="Search by title or description..."
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
           size="small"
-          sx={{ minWidth: 200, flexGrow: 1 }}
+          fullWidth
+          sx={{
+            minWidth: { xs: '100%', md: 200 },
+            flexGrow: 1,
+          }}
           InputProps={{
             startAdornment: <FilterList sx={{ mr: 1, color: 'text.secondary' }} />,
           }}
         />
 
-        <CategorySelect
-          value={(filters.category as AchievementCategory) || ''}
-          onChange={(value) =>
-            setFilters({ category: (value || null) as AchievementCategory | null })
-          }
-          label="Category"
-          size="small"
-          sx={{ minWidth: 150 }}
-        />
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={{ xs: 2, sm: 2 }}
+          sx={{ width: { xs: '100%', md: 'auto' } }}
+        >
+          <CategorySelect
+            value={(filters.category as AchievementCategory) || ''}
+            onChange={(value) =>
+              setFilters({ category: (value || null) as AchievementCategory | null })
+            }
+            label="Category"
+            size="small"
+            fullWidth
+            sx={{
+              minWidth: { xs: '100%', sm: 150 },
+            }}
+          />
 
-        <TextField
-          label="From Date"
-          type="date"
-          value={filters.dateFrom || ''}
-          onChange={(e) => setFilters({ dateFrom: e.target.value || null })}
-          size="small"
-          InputLabelProps={{ shrink: true }}
-          sx={{
-            minWidth: 150,
-            '& input[type="date"]::-webkit-calendar-picker-indicator': {
-              opacity: 1,
-              cursor: 'pointer',
-              filter: theme.palette.mode === 'dark' 
-                ? 'brightness(0) invert(1)' 
-                : 'brightness(0) saturate(100%)',
-            },
-            '& input[type="date"]::-webkit-calendar-picker-indicator:hover': {
-              opacity: 0.7,
-            },
-          }}
-        />
+          <TextField
+            label="From Date"
+            type="date"
+            value={filters.dateFrom || ''}
+            onChange={(e) => setFilters({ dateFrom: e.target.value || null })}
+            size="small"
+            fullWidth
+            InputLabelProps={{ shrink: true }}
+            sx={{
+              minWidth: { xs: '100%', sm: 150 },
+              '& input[type="date"]::-webkit-calendar-picker-indicator': {
+                opacity: 1,
+                cursor: 'pointer',
+                filter: theme.palette.mode === 'dark' 
+                  ? 'brightness(0) invert(1)' 
+                  : 'brightness(0) saturate(100%)',
+              },
+              '& input[type="date"]::-webkit-calendar-picker-indicator:hover': {
+                opacity: 0.7,
+              },
+            }}
+          />
 
-        <TextField
-          label="To Date"
-          type="date"
-          value={filters.dateTo || ''}
-          onChange={(e) => setFilters({ dateTo: e.target.value || null })}
-          size="small"
-          InputLabelProps={{ shrink: true }}
-          sx={{
-            minWidth: 150,
-            '& input[type="date"]::-webkit-calendar-picker-indicator': {
-              opacity: 1,
-              cursor: 'pointer',
-              filter: theme.palette.mode === 'dark' 
-                ? 'brightness(0) invert(1)' 
-                : 'brightness(0) saturate(100%)',
-            },
-            '& input[type="date"]::-webkit-calendar-picker-indicator:hover': {
-              opacity: 0.7,
-            },
-          }}
-        />
+          <TextField
+            label="To Date"
+            type="date"
+            value={filters.dateTo || ''}
+            onChange={(e) => setFilters({ dateTo: e.target.value || null })}
+            size="small"
+            fullWidth
+            InputLabelProps={{ shrink: true }}
+            sx={{
+              minWidth: { xs: '100%', sm: 150 },
+              '& input[type="date"]::-webkit-calendar-picker-indicator': {
+                opacity: 1,
+                cursor: 'pointer',
+                filter: theme.palette.mode === 'dark' 
+                  ? 'brightness(0) invert(1)' 
+                  : 'brightness(0) saturate(100%)',
+              },
+              '& input[type="date"]::-webkit-calendar-picker-indicator:hover': {
+                opacity: 0.7,
+              },
+            }}
+          />
+        </Stack>
 
         {hasFilters && (
           <Button
@@ -124,6 +150,7 @@ export default function AchievementFilters() {
             onClick={handleClear}
             variant="outlined"
             size="small"
+            sx={{ width: { xs: '100%', md: 'auto' } }}
           >
             Clear
           </Button>

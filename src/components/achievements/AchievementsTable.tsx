@@ -164,29 +164,131 @@ export default function AchievementsTable({
   }
 
   return (
-    <TableContainer component={Paper}>
+    <TableContainer
+      component={Paper}
+      sx={{
+        maxWidth: '100%',
+        overflowX: 'auto',
+        '& .MuiTable-root': {
+          minWidth: 600,
+        },
+      }}
+    >
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>Title</TableCell>
-            <TableCell>Description</TableCell>
-            <TableCell>Date</TableCell>
-            <TableCell>Category</TableCell>
-            <TableCell align="right">Actions</TableCell>
+            <TableCell
+              sx={{
+                minWidth: { xs: 120, sm: 150 },
+                display: { xs: 'table-cell', sm: 'table-cell' },
+              }}
+            >
+              Title
+            </TableCell>
+            <TableCell
+              sx={{
+                minWidth: { xs: 150, sm: 200 },
+                maxWidth: { xs: 200, sm: 400 },
+                display: { xs: 'none', md: 'table-cell' },
+              }}
+            >
+              Description
+            </TableCell>
+            <TableCell
+              sx={{
+                minWidth: { xs: 100, sm: 120 },
+                display: { xs: 'table-cell', sm: 'table-cell' },
+              }}
+            >
+              Date
+            </TableCell>
+            <TableCell
+              sx={{
+                minWidth: { xs: 100, sm: 120 },
+                display: { xs: 'none', sm: 'table-cell' },
+              }}
+            >
+              Category
+            </TableCell>
+            <TableCell
+              align="right"
+              sx={{
+                minWidth: { xs: 80, sm: 100 },
+                position: { xs: 'sticky', sm: 'static' },
+                right: { xs: 0, sm: 'auto' },
+                backgroundColor: { xs: 'background.paper', sm: 'transparent' },
+                zIndex: { xs: 1, sm: 'auto' },
+              }}
+            >
+              Actions
+            </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {achievements.map((achievement) => (
             <TableRow key={achievement.id} hover>
-              <TableCell>{renderCell(achievement, 'title')}</TableCell>
-              <TableCell sx={{ maxWidth: 400 }}>
+              <TableCell
+                sx={{
+                  display: { xs: 'table-cell', sm: 'table-cell' },
+                  fontWeight: { xs: 'bold', sm: 'normal' },
+                }}
+              >
+                {renderCell(achievement, 'title')}
+                {editingRowId !== achievement.id && (
+                  <Box
+                    sx={{
+                      display: { xs: 'block', md: 'none' },
+                      mt: 0.5,
+                      fontSize: '0.75rem',
+                      color: 'text.secondary',
+                    }}
+                  >
+                    {achievement.description.length > 50
+                      ? `${achievement.description.substring(0, 50)}...`
+                      : achievement.description}
+                  </Box>
+                )}
+              </TableCell>
+              <TableCell
+                sx={{
+                  maxWidth: { xs: 200, sm: 400 },
+                  display: { xs: 'none', md: 'table-cell' },
+                }}
+              >
                 {renderCell(achievement, 'description')}
               </TableCell>
-              <TableCell>{renderCell(achievement, 'date')}</TableCell>
-              <TableCell>{renderCell(achievement, 'category')}</TableCell>
-              <TableCell align="right">
+              <TableCell
+                sx={{
+                  display: { xs: 'table-cell', sm: 'table-cell' },
+                  fontSize: { xs: '0.875rem', sm: '1rem' },
+                }}
+              >
+                {renderCell(achievement, 'date')}
+              </TableCell>
+              <TableCell
+                sx={{
+                  display: { xs: 'none', sm: 'table-cell' },
+                }}
+              >
+                {renderCell(achievement, 'category')}
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{
+                  position: { xs: 'sticky', sm: 'static' },
+                  right: { xs: 0, sm: 'auto' },
+                  backgroundColor: { xs: 'background.paper', sm: 'transparent' },
+                  zIndex: { xs: 1, sm: 'auto' },
+                }}
+              >
                 {editingRowId === achievement.id ? (
-                  <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      gap: { xs: 0.5, sm: 1 },
+                      justifyContent: 'flex-end',
+                    }}
+                  >
                     <Tooltip title="Save">
                       <IconButton
                         size="small"

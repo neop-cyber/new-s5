@@ -95,15 +95,31 @@ export default function Achievements() {
   return (
     <ThemeProvider theme={muiTheme}>
       <CssBaseline />
-      <Container maxWidth="xl" sx={{ py: 4 }}>
-        <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="h4" component="h1" fontWeight="bold">
+      <Container maxWidth="xl" sx={{ py: { xs: 2, sm: 3, md: 4 }, px: { xs: 2, sm: 3 } }}>
+        <Box
+          sx={{
+            mb: { xs: 3, md: 4 },
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
+            justifyContent: 'space-between',
+            alignItems: { xs: 'stretch', sm: 'center' },
+            gap: 2,
+          }}
+        >
+          <Typography
+            variant="h4"
+            component="h1"
+            fontWeight="bold"
+            sx={{ fontSize: { xs: '1.75rem', sm: '2rem', md: '2.125rem' } }}
+          >
             Achievements
           </Typography>
           <Button
             variant="contained"
             startIcon={<Add />}
             onClick={() => setDialogOpen(true)}
+            fullWidth={false}
+            sx={{ width: { xs: '100%', sm: 'auto' } }}
           >
             Add Achievement
           </Button>
@@ -111,8 +127,12 @@ export default function Achievements() {
 
         <AchievementFilters />
 
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="body2" color="text.secondary">
+        <Box sx={{ mb: { xs: 2, md: 3 } }}>
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ fontSize: { xs: '0.75rem', sm: '0.875rem' } }}
+          >
             Showing {paginatedAchievements.length} of {filteredAchievements.length}{' '}
             achievements
           </Typography>
@@ -121,13 +141,30 @@ export default function Achievements() {
         <AchievementsTable achievements={paginatedAchievements} />
 
         {totalPages > 1 && (
-          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              mt: { xs: 3, md: 4 },
+              overflow: 'auto',
+            }}
+          >
             <Pagination
               count={totalPages}
               page={pagination.page}
               onChange={handlePageChange}
               color="primary"
               size="large"
+              sx={{
+                '& .MuiPagination-ul': {
+                  flexWrap: 'nowrap',
+                },
+                '& .MuiPaginationItem-root': {
+                  fontSize: { xs: '0.75rem', sm: '0.875rem', md: '1rem' },
+                  minWidth: { xs: 32, sm: 40, md: 48 },
+                  height: { xs: 32, sm: 40, md: 48 },
+                },
+              }}
             />
           </Box>
         )}
