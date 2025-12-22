@@ -35,7 +35,7 @@ export default function Home() {
       period: '2019 - 2022',
       achievements: [
         'Built design system from scratch, reducing development time by 35%',
-        'Implemented CI/CD pipelines reducing deployment time from 2 hours to 15 minutes',
+        'Implemented CI/CD pipelines reducing deployment time from 50 to 15 minutes',
         'Mentored team of 5 junior developers',
       ],
     },
@@ -203,7 +203,7 @@ export default function Home() {
             Team Leadership
           </h2>
           <p className="text-sm sm:text-base text-pink-700 dark:text-pink-300 leading-relaxed">
-            Led cross-functional teams of 8+ engineers. Established coding
+            Led cross-functional teams of 7+ engineers. Established coding
             standards, mentored junior developers, and drove technical
             decision-making.
           </p>

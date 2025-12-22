@@ -17,11 +17,6 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/achievements" element={<Achievements />} />
-                {/* Add new page routes here:
-                <Route path="/blog" element={<Blog />} />
-                <Route path="/resume" element={<Resume />} />
-                <Route path="/projects" element={<Projects />} />
-                */}
               </Routes>
             </Layout>
             <Toaster position="top-right" richColors />
