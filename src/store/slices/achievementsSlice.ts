@@ -214,7 +214,8 @@ const achievementsSlice = createSlice({
         ...action.payload,
         id: Date.now().toString(),
       }
-      state.achievements.push(newAchievement)
+      // Add new achievement at the top of the list
+      state.achievements.unshift(newAchievement)
       // Save to localStorage
       saveAchievementsToStorage(state.achievements)
     },

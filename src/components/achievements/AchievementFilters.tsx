@@ -7,7 +7,7 @@ import {
   Stack,
   useTheme,
 } from '@mui/material'
-import { FilterList, Clear } from '@mui/icons-material'
+import { FilterList } from '@mui/icons-material'
 import type { AchievementCategory } from '../../types/achievement'
 import { useDebouncedCallback } from '../../hooks/useDebounce'
 import CategorySelect from './CategorySelect'
@@ -31,16 +31,22 @@ export default function AchievementFilters() {
     500
   )
 
-  // Sync searchValue with URL when filters change externally
+  // Sync searchValue with URL when filters change externally (but not from our own updates)
   useEffect(() => {
-    setSearchValue(filters.search || '')
+    const urlSearch = filters.search || ''
+    if (urlSearch !== searchValue) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearchValue(urlSearch)
+    }
   }, [filters.search])
 
   const hasFilters =
     filters.search || filters.category || filters.dateFrom || filters.dateTo
 
   const handleClear = () => {
+    // Clear local state immediately
     setSearchValue('')
+    // Clear all filters immediately (bypass debounce)
     setFilters({
       search: null,
       category: null,
@@ -146,7 +152,6 @@ export default function AchievementFilters() {
 
         {hasFilters && (
           <Button
-            startIcon={<Clear />}
             onClick={handleClear}
             variant="outlined"
             size="small"

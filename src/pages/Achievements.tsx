@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useQueryStates, parseAsInteger, parseAsString } from 'nuqs'
 import {
   Box,
@@ -33,6 +33,14 @@ export default function Achievements() {
     dateFrom: parseAsString,
     dateTo: parseAsString,
   })
+
+  // Reset pagination to page 1 when filters change
+  useEffect(() => {
+    if (pagination.page !== 1) {
+      setPagination({ page: 1 })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.search, filters.category, filters.dateFrom, filters.dateTo])
 
   // Create MUI theme based on custom theme
   const muiTheme = useMemo(
